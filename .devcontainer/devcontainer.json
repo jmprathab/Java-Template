@@ -1,0 +1,49 @@
+// README at: https://github.com/devcontainers/templates/tree/main/src/java
+{
+	"name": "Java",
+	"image": "mcr.microsoft.com/devcontainers/java:3-25-trixie",
+	"mounts": [
+		// Reference: https://github.com/csci430-os/vscode-remote-devcontainer/issues/2
+		// Note: target should be in sync with remoteUser variable in this config file
+		"source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached"
+	],
+	"features": {
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "none",
+			"installMaven": "false",
+			"installGradle": "true"
+		},
+		"ghcr.io/devcontainers-extra/features/zsh-plugins:0": {}
+	},
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"editor.fontFamily": "Fira Code",
+				"editor.fontSize": 14,
+				"editor.formatOnPaste": true,
+				"editor.formatOnSave": true,
+				"editor.formatOnType": true,
+				"editor.minimap.enabled": false,
+				"git.openRepositoryInParentFolders": "never",
+				"java.compile.nullAnalysis.mode": "automatic",
+				"java.configuration.updateBuildConfiguration": "automatic",
+				"java.format.settings.profile": "GoogleStyle",
+				"java.format.settings.url": "${workspaceFolder}/.devcontainer/eclipse-java-google-style.xml",
+				"java.inlayHints.parameterNames.enabled": "all",
+				"[java]": {
+					"editor.defaultFormatter": "redhat.java"
+				},
+				"workbench.colorTheme": "Abyss"
+			},
+			"extensions": [
+				"vmware.vscode-boot-dev-pack",
+				"vscjava.vscode-java-pack",
+				"vscjava.vscode-lombok"
+			]
+		}
+	},
+	"forwardPorts": [
+		8080
+	],
+	"postCreateCommand": "gradle wrapper"
+}
